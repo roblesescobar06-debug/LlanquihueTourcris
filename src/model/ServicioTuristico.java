@@ -1,23 +1,25 @@
 package model;
 
 public class ServicioTuristico {
-    // Atributos comunes a todos los servicios
     protected String nombre;
     protected int duracionHoras;
 
-    // Constructor de la superclase
     public ServicioTuristico(String nombre, int duracionHoras) {
         this.nombre = nombre;
         this.duracionHoras = duracionHoras;
     }
 
-    // Getters
     public String getNombre() {
         return nombre;
     }
 
     public int getDuracionHoras() {
         return duracionHoras;
+    }
+
+    // Metodo base que las subclases van a sobrescribir
+    public void mostrarInformacion() {
+        System.out.println("Servicio: " + nombre + " | Duración: " + duracionHoras + " horas");
     }
 
     @Override

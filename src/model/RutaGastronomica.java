@@ -1,16 +1,22 @@
 package model;
 
 public class RutaGastronomica extends ServicioTuristico {
-    // Atributo propio de esta subclase
     private int numeroDeParadas;
 
     public RutaGastronomica(String nombre, int duracionHoras, int numeroDeParadas) {
-        super(nombre, duracionHoras); // llama al constructor del padre
+        super(nombre, duracionHoras);
         this.numeroDeParadas = numeroDeParadas;
     }
 
     public int getNumeroDeParadas() {
         return numeroDeParadas;
+    }
+
+    @Override
+    public void mostrarInformacion() {
+        System.out.println("[Ruta Gastronómica] " + nombre
+                + " | Duración: " + duracionHoras + " horas"
+                + " | Paradas: " + numeroDeParadas);
     }
 
     @Override
