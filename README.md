@@ -1,42 +1,52 @@
 # LlanquihueTourApp
 
-Sistema para digitalizar la operación de la agencia de turismo Llanquihue Tour.
+Sistema de gestión de entidades para la agencia de turismo Llanquihue Tour.
 
-## Objetivo de la Semana 7
+## Descripción del sistema
 
-Aplicar polimorfismo y colecciones genéricas sobre la jerarquía de servicios
-turísticos. Los objetos de distintas subclases se almacenan en una colección
-List<ServicioTuristico> y se recorren de forma polimórfica, invocando el método
-sobrescrito mostrarInformacion() desde referencias del tipo de la superclase.
+Esta versión amplía el sistema para gestionar distintas entidades de la agencia
+(guías turísticos, vehículos y colaboradores externos) bajo un contrato común
+definido por una interfaz. Las entidades se almacenan en una colección genérica,
+se recorren de forma polimórfica y se diferencian en tiempo de ejecución mediante
+instanceof. Incluye una interfaz gráfica simple con JOptionPane para ingresar y
+visualizar registros.
 
-## Estructura de paquetes
+## Clases e interfaces
 
-- model/: jerarquía de clases del dominio (superclase y subclases).
-- data/: clase GestorServicios que arma la colección polimórfica.
-- ui/: clase Main que recorre y muestra los servicios.
+### Interfaz (model)
+- Registrable: contrato común. Declara el método mostrarResumen().
 
-## Novedades de esta semana
+### Jerarquía de clases (model)
+- PersonaAgencia: superclase con atributos comunes (nombre, rut).
+- GuiaTuristico: subclase de PersonaAgencia, implementa Registrable. Agrega idioma.
+- ColaboradorExterno: subclase de PersonaAgencia, implementa Registrable. Agrega empresa.
+- Vehiculo: implementa Registrable (no hereda de PersonaAgencia). Atributos: patente, tipo, capacidad.
 
-- Se agregó el método mostrarInformacion() en la superclase ServicioTuristico.
-- Cada subclase sobrescribe mostrarInformacion() con su información específica.
-- GestorServicios ahora usa List<ServicioTuristico> (ArrayList) con cinco objetos.
-- Main recorre la colección con un bucle for-each aplicando polimorfismo.
+### Gestión (data)
+- GestorEntidades: mantiene una colección ArrayList<Registrable>, la recorre y usa instanceof para diferenciar tipos.
 
-## Clases del proyecto
+### Interfaz gráfica (ui)
+- MenuPrincipal: GUI basada en JOptionPane para ingresar guías y vehículos, y mostrar todas las entidades.
+- Main: punto de entrada que arranca el menú.
 
-- ServicioTuristico (superclase): atributos nombre y duracionHoras, método base mostrarInformacion().
-- RutaGastronomica (subclase): agrega numeroDeParadas.
-- PaseoLacustre (subclase): agrega tipoEmbarcacion.
-- ExcursionCultural (subclase): agrega lugarHistorico.
-- GestorServicios (data): arma y retorna la List<ServicioTuristico>.
-- Main (ui): recorre la colección y muestra cada servicio.
+## Conceptos aplicados
 
-## Cómo compilar y ejecutar
+- Interfaz como contrato de comportamiento común (Registrable).
+- Herencia entre clases (PersonaAgencia y sus subclases).
+- Polimorfismo mediante el método mostrarResumen().
+- Diferenciación de tipos en ejecución con instanceof.
+- Interfaz gráfica de usuario con JOptionPane.
+
+## Cómo ejecutar el programa
 
 1. Abrir el proyecto en IntelliJ IDEA.
 2. Navegar a src/ui/Main.java.
 3. Hacer clic derecho sobre el archivo y seleccionar Run 'Main.main()'.
-4. La salida aparece en la consola integrada del IDE.
+4. Se abre una ventana con el menú principal. Usar las opciones para:
+    - Opción 1: agregar un guía turístico.
+    - Opción 2: agregar un vehículo.
+    - Opción 3: mostrar todas las entidades registradas.
+    - Opción 4: salir del sistema.
 
 ## Autor
 
